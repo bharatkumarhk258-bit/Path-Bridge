@@ -81,24 +81,24 @@ export function AssistantPage() {
     >
       <div className="space-y-4">
         {/* Demo Notice Banner */}
-        <div className="rounded-xl border border-violet-200 bg-violet-50/70 px-4 py-3 flex items-start gap-2.5 text-xs text-violet-900">
-          <Info className="w-4 h-4 text-violet-700 shrink-0 mt-0.5" />
+        <div className="rounded-xl border border-[#A78BFA]/35 bg-[#1D2951] px-4 py-3 flex items-start gap-2.5 text-xs text-[#C4CDE7]">
+          <Info className="w-4 h-4 text-[#A78BFA] shrink-0 mt-0.5" />
           <span>
-            <strong>Demo Mode Notice:</strong> Responses below are generated locally by PathBridge&apos;s rule-based demo assistant using your profile and selected opportunity. No live AI API key is exposed in the frontend; backend endpoint <code className="font-semibold">POST /api/assistant</code> is ready in <code className="font-semibold">/server</code>.
+            <strong className="text-[#F5F5F5]">Demo Mode Notice:</strong> Responses below are generated locally by PathBridge&apos;s rule-based demo assistant using your profile and selected opportunity. No live AI API key is exposed in the frontend; backend endpoint <code className="font-semibold text-[#F5F5F5]">POST /api/assistant</code> is ready in <code className="font-semibold text-[#F5F5F5]">/server</code>.
           </span>
         </div>
 
         {/* Context Selector + Suggested Prompts */}
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 space-y-3">
+        <div className="rounded-xl border border-[#343434] bg-[#242424] p-4 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <label htmlFor="ai-opp" className="text-xs font-semibold text-[#14243A] shrink-0">
+            <label htmlFor="ai-opp" className="text-xs font-semibold text-[#F5F5F5] shrink-0">
               Opportunity context:
             </label>
             <select
               id="ai-opp"
               value={selectedOpp.id}
               onChange={(e) => setSelectedOppId(e.target.value)}
-              className="flex-1 px-3 py-2 rounded-lg border border-[#E2E8F0] text-sm bg-white"
+              className="flex-1 px-3 py-2 rounded-lg bg-[#181818] border border-[#343434] text-sm text-[#F5F5F5] focus:outline-none focus:border-[#3B82F6]"
             >
               {opportunities.map((o) => (
                 <option key={o.id} value={o.id}>
@@ -114,17 +114,16 @@ export function AssistantPage() {
                 key={prompt}
                 type="button"
                 onClick={() => sendPrompt(prompt)}
-                className="px-3 py-1.5 rounded-lg border border-violet-200 bg-violet-50/50 text-xs font-medium text-violet-800 hover:bg-violet-100 transition-colors"
+                className="px-3 py-1.5 rounded-lg border border-[#A78BFA]/35 bg-[#A78BFA]/10 text-xs font-medium text-[#C4CDE7] hover:bg-[#A78BFA]/20 hover:text-[#F5F5F5] transition-colors"
               >
                 {prompt}
               </button>
             ))}
-            <div ref={chatEndRef} />
           </div>
         </div>
 
         {/* Chat Area */}
-        <div className="rounded-xl border border-[#E2E8F0] bg-white flex flex-col h-[460px]">
+        <div className="rounded-xl border border-[#343434] bg-[#242424] flex flex-col h-[460px]">
           <div className="flex-1 p-5 overflow-y-auto space-y-4" aria-live="polite" aria-label="Conversation history">
             {messages.map((msg, i) => (
               <div
@@ -134,12 +133,12 @@ export function AssistantPage() {
                 <div
                   className={`max-w-[85%] rounded-xl px-4 py-3 text-sm whitespace-pre-line leading-relaxed ${
                     msg.role === 'user'
-                      ? 'bg-[#173B73] text-white'
-                      : 'bg-[#F8FAFC] border border-[#E2E8F0] text-[#172B4D]'
+                      ? 'bg-[#313D68] border border-[#56648C] text-[#F5F5F5]'
+                      : 'bg-[#2B2B2B] border border-[#343434] text-[#F5F5F5]'
                   }`}
                 >
                   {msg.role === 'assistant' && (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-violet-700 mb-1">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#A78BFA] mb-1">
                       <Sparkles className="w-3 h-3" /> PathBridge Demo Assistant
                     </span>
                   )}
@@ -155,7 +154,7 @@ export function AssistantPage() {
               e.preventDefault();
               sendPrompt(input);
             }}
-            className="p-3 border-t border-[#E2E8F0] flex gap-2"
+            className="p-3 border-t border-[#343434] bg-[#181818] rounded-b-xl flex gap-2"
           >
             <input
               type="text"
@@ -163,11 +162,11 @@ export function AssistantPage() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about eligibility, resume tips, interview prep..."
               aria-label="Ask AI assistant"
-              className="flex-1 px-3.5 py-2 rounded-lg border border-[#E2E8F0] text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/25"
+              className="flex-1 px-3.5 py-2 rounded-lg bg-[#242424] border border-[#343434] text-sm text-[#F5F5F5] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/30 focus:border-[#A78BFA]"
             />
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#173B73] text-white text-sm font-semibold hover:bg-[#14243A] inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-[#F5F5F5] text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
             >
               <Send className="w-4 h-4" /> Send
             </button>
@@ -177,4 +176,3 @@ export function AssistantPage() {
     </AppShell>
   );
 }
-

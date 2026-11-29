@@ -60,17 +60,17 @@ export function ModalDialog({ open, onClose, title, children, maxWidth = 'max-w-
       ref={dialogRef}
       aria-labelledby={titleId}
       closedby="any"
-      className={`m-auto w-[calc(100%-2rem)] ${maxWidth} rounded-xl border border-[#E2E8F0] bg-white p-0 text-[#172B4D] shadow-xl`}
+      className={`m-auto w-[calc(100%-2rem)] ${maxWidth} rounded-xl border border-[#343434] bg-[#242424] p-0 text-[#F5F5F5] shadow-2xl`}
     >
-      <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-4">
-        <h1 id={titleId} className="text-base font-semibold text-[#14243A]">
+      <div className="flex items-center justify-between border-b border-[#343434] px-5 py-4 bg-[#181818]">
+        <h1 id={titleId} className="text-base font-semibold text-[#F5F5F5]">
           {title}
         </h1>
         <button
           type="button"
           onClick={() => dialogRef.current?.close()}
           aria-label="Close dialog"
-          className="rounded-md p-1.5 text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#172B4D]"
+          className="rounded-md p-1.5 text-[#A3A3A3] hover:bg-[#2B2B2B] hover:text-[#F5F5F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -79,4 +79,3 @@ export function ModalDialog({ open, onClose, title, children, maxWidth = 'max-w-
     </dialog>
   );
 }
-

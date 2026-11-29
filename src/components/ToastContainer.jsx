@@ -19,21 +19,21 @@ export function ToastContainer() {
         return (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-start gap-3 rounded-lg border border-[#E2E8F0] bg-white px-4 py-3 shadow-lg text-sm text-[#172B4D] transition-all"
+            className="pointer-events-auto flex items-start gap-3 rounded-lg border border-[#343434] bg-[#242424] px-4 py-3 shadow-2xl text-sm text-[#F5F5F5] transition-all"
           >
             {isError ? (
-              <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-[#F87171] shrink-0 mt-0.5" />
             ) : isInfo ? (
-              <Info className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
+              <Info className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
             )}
             <span className="flex-1 leading-snug">{toast.message}</span>
             <button
               type="button"
               onClick={() => dismissToast(toast.id)}
               aria-label="Dismiss notification"
-              className="text-[#64748B] hover:text-[#172B4D] p-0.5 rounded"
+              className="text-[#A3A3A3] hover:text-[#F5F5F5] p-0.5 rounded"
             >
               <X className="w-4 h-4" />
             </button>
@@ -43,4 +43,3 @@ export function ToastContainer() {
     </div>
   );
 }
-

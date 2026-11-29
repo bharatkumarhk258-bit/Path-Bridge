@@ -75,11 +75,11 @@ export function DashboardPage() {
           };
 
   const trackerChartData = [
-    { name: 'Saved', count: trackedApplications.filter((a) => a.status === 'Saved').length, color: '#64748B' },
-    { name: 'Preparing', count: trackedApplications.filter((a) => a.status === 'Preparing').length, color: '#2563EB' },
-    { name: 'Applied', count: trackedApplications.filter((a) => a.status === 'Applied').length, color: '#173B73' },
-    { name: 'Interview', count: trackedApplications.filter((a) => a.status === 'Interview').length, color: '#7C3AED' },
-    { name: 'Selected', count: trackedApplications.filter((a) => a.status === 'Selected').length, color: '#22C55E' },
+    { name: 'Saved', count: trackedApplications.filter((a) => a.status === 'Saved').length, color: '#A3A3A3' },
+    { name: 'Preparing', count: trackedApplications.filter((a) => a.status === 'Preparing').length, color: '#FBBF24' },
+    { name: 'Applied', count: trackedApplications.filter((a) => a.status === 'Applied').length, color: '#3B82F6' },
+    { name: 'Interview', count: trackedApplications.filter((a) => a.status === 'Interview').length, color: '#A78BFA' },
+    { name: 'Selected', count: trackedApplications.filter((a) => a.status === 'Selected').length, color: '#34D399' },
   ];
 
   return (
@@ -94,36 +94,36 @@ export function DashboardPage() {
       <div className="space-y-6">
         {/* 1. Welcome, Profile Score & Your Next Best Step */}
         <div className="grid lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-8 rounded-xl border border-[#E2E8F0] bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="lg:col-span-8 rounded-xl border border-[#56648C] bg-[#1D2951] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E]" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C4CDE7]">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" />
                 Your next best step
               </span>
-              <h2 className="text-lg font-bold text-[#14243A]">{nextBestStep.title}</h2>
-              <p className="text-sm text-[#64748B]">{nextBestStep.desc}</p>
+              <h2 className="text-lg font-bold text-[#F5F5F5]">{nextBestStep.title}</h2>
+              <p className="text-sm text-[#C4CDE7]">{nextBestStep.desc}</p>
             </div>
             <Link
               to={nextBestStep.to}
-              className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#173B73] text-white text-sm font-semibold hover:bg-[#14243A] transition-colors"
+              className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-[#F5F5F5] text-sm font-semibold transition-colors"
             >
               {nextBestStep.cta}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="lg:col-span-4 rounded-xl border border-[#E2E8F0] bg-white p-5 flex flex-col justify-between">
+          <div className="lg:col-span-4 rounded-xl border border-[#343434] bg-[#242424] p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#64748B]">Profile Completion</span>
-              <span className="text-lg font-extrabold text-[#173B73]">{profileCompletion.score}%</span>
+              <span className="text-xs font-semibold text-[#A3A3A3]">Profile Completion</span>
+              <span className="text-lg font-extrabold text-[#34D399]">{profileCompletion.score}%</span>
             </div>
-            <div className="w-full h-2 rounded-full bg-[#E2E8F0] overflow-hidden my-2.5">
+            <div className="w-full h-2 rounded-full bg-[#181818] border border-[#343434] overflow-hidden my-2.5">
               <div
-                className="h-full bg-[#22C55E] rounded-full transition-all"
+                className="h-full bg-[#34D399] rounded-full transition-all"
                 style={{ width: `${profileCompletion.score}%` }}
               />
             </div>
-            <p className="text-xs text-[#64748B]">
+            <p className="text-xs text-[#A3A3A3]">
               {profileCompletion.missing.length === 0
                 ? 'All core profile fields completed.'
                 : `Missing: ${profileCompletion.missing.slice(0, 2).join(', ')}`}
@@ -141,13 +141,13 @@ export function DashboardPage() {
           ].map((stat) => {
             const Icon = stat.icon;
             return (
-              <div key={stat.label} className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-                <div className="flex items-center justify-between text-[#64748B] mb-2">
+              <div key={stat.label} className="rounded-xl border border-[#343434] bg-[#242424] p-4 hover:border-[#56648C] transition-colors">
+                <div className="flex items-center justify-between text-[#A3A3A3] mb-2">
                   <span className="text-xs font-medium">{stat.label}</span>
-                  <Icon className="w-4 h-4 text-[#173B73]" />
+                  <Icon className="w-4 h-4 text-[#C4CDE7]" />
                 </div>
-                <p className="text-2xl font-extrabold text-[#14243A]">{stat.value}</p>
-                <p className="text-[11px] text-[#64748B] mt-0.5">{stat.sub}</p>
+                <p className="text-2xl font-extrabold text-[#F5F5F5]">{stat.value}</p>
+                <p className="text-[11px] text-[#737373] mt-0.5">{stat.sub}</p>
               </div>
             );
           })}
@@ -157,12 +157,12 @@ export function DashboardPage() {
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-[#14243A]">Opportunities selected for you</h2>
-              <p className="text-xs text-[#64748B]">
+              <h2 className="text-lg font-bold text-[#F5F5F5]">Opportunities selected for you</h2>
+              <p className="text-xs text-[#A3A3A3]">
                 Ranked by our transparent rule-based matching engine (demo dataset).
               </p>
             </div>
-            <Link to="/discover" className="text-sm font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1">
+            <Link to="/discover" className="text-sm font-semibold text-[#3B82F6] hover:text-[#C4CDE7] hover:underline inline-flex items-center gap-1">
               Explore all <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -176,25 +176,25 @@ export function DashboardPage() {
 
         {/* 3 & 4. Deadline Awareness + Application Progress */}
         <div className="grid lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-6 rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-4">
+          <div className="lg:col-span-6 rounded-xl border border-[#343434] bg-[#242424] p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-[#14243A]">Deadline awareness</h2>
-              <Link to="/discover?sort=deadline" className="text-xs font-semibold text-[#2563EB] hover:underline">
+              <h2 className="text-base font-bold text-[#F5F5F5]">Deadline awareness</h2>
+              <Link to="/discover?sort=deadline" className="text-xs font-semibold text-[#3B82F6] hover:text-[#C4CDE7] hover:underline">
                 View by deadline
               </Link>
             </div>
-            <div className="divide-y divide-[#E2E8F0]">
+            <div className="divide-y divide-[#343434]">
               {upcomingDeadlines.map((opp) => (
                 <Link
                   key={opp.id}
                   to={`/opportunities/${opp.id}`}
-                  className="py-3 flex items-center justify-between gap-3 hover:bg-[#F8FAFC] -mx-2 px-2 rounded-lg transition-colors"
+                  className="py-3 flex items-center justify-between gap-3 hover:bg-[#2B2B2B] -mx-2 px-2 rounded-lg transition-colors"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#14243A] truncate">{opp.title}</p>
-                    <p className="text-xs text-[#64748B]">{opp.organization} • {opp.category}</p>
+                    <p className="text-sm font-semibold text-[#F5F5F5] truncate">{opp.title}</p>
+                    <p className="text-xs text-[#A3A3A3]">{opp.organization} • {opp.category}</p>
                   </div>
-                  <span className="shrink-0 px-2.5 py-1 rounded bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
+                  <span className="shrink-0 px-2.5 py-1 rounded bg-[#FBBF24]/15 border border-[#FBBF24]/35 text-xs font-semibold text-[#FBBF24]">
                     {opp.deadline}
                   </span>
                 </Link>
@@ -202,22 +202,25 @@ export function DashboardPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-4">
+          <div className="lg:col-span-6 rounded-xl border border-[#343434] bg-[#242424] p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-[#14243A]">Application progress</h2>
-              <Link to="/tracker" className="text-xs font-semibold text-[#2563EB] hover:underline">
+              <h2 className="text-base font-bold text-[#F5F5F5]">Application progress</h2>
+              <Link to="/tracker" className="text-xs font-semibold text-[#3B82F6] hover:text-[#C4CDE7] hover:underline">
                 Open tracker
               </Link>
             </div>
             <div className="h-52 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={trackerChartData} margin={{ top: 8, right: 8, left: -24, bottom: 0 }}>
-                  <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                  <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#A3A3A3' }} axisLine={false} tickLine={false} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#A3A3A3' }} axisLine={false} tickLine={false} />
                   <Tooltip
+                    cursor={{ fill: 'rgba(49, 61, 104, 0.25)' }}
                     contentStyle={{
                       borderRadius: '8px',
-                      border: '1px solid #E2E8F0',
+                      border: '1px solid #56648C',
+                      backgroundColor: '#1D2951',
+                      color: '#F5F5F5',
                       fontSize: '12px',
                     }}
                   />
@@ -234,22 +237,22 @@ export function DashboardPage() {
 
         {/* 5 & 6. Skill Gap Roadmap Preview & AI Assistance */}
         <div className="grid md:grid-cols-2 gap-5">
-          <div className="rounded-lg border border-[#E2E8F0] bg-white p-5 space-y-3.5 shadow-[0_1px_2px_rgba(20,36,58,0.04)]">
+          <div className="rounded-xl border border-[#343434] bg-[#242424] p-5 space-y-3.5">
             <div className="flex items-center justify-between">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#173B73]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C4CDE7]">
                 <Route className="w-4 h-4" /> Gap-to-Opportunity Roadmap Preview
               </div>
               <Link
                 to="/roadmap"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#3B82F6] hover:text-[#C4CDE7] hover:underline"
               >
                 Full roadmap <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
             {topRoadmap && (
               <>
-                <p className="text-xs text-[#64748B]">
-                  Target: <strong className="text-[#14243A]">{topRoadmap.targetTitle}</strong>
+                <p className="text-xs text-[#A3A3A3]">
+                  Target: <strong className="text-[#F5F5F5]">{topRoadmap.targetTitle}</strong>
                 </p>
                 <ol className="space-y-2">
                   {topRoadmap.steps.slice(0, 3).map((step, idx) => {
@@ -259,15 +262,15 @@ export function DashboardPage() {
                       <li key={step.id} className="flex items-center gap-2.5 text-xs">
                         <span
                           className={`w-2 h-2 rounded-full shrink-0 ${
-                            done ? 'bg-[#22C55E]' : isCurrent ? 'bg-[#2563EB]' : 'bg-[#CBD5E1]'
+                            done ? 'bg-[#34D399]' : isCurrent ? 'bg-[#3B82F6]' : 'bg-[#343434]'
                           }`}
                         />
-                        <span className={`flex-1 truncate ${done ? 'line-through text-[#64748B]' : 'text-[#14243A] font-medium'}`}>
+                        <span className={`flex-1 truncate ${done ? 'line-through text-[#737373]' : 'text-[#F5F5F5] font-medium'}`}>
                           {step.title}
                         </span>
                         <span
                           className={`text-[10px] font-semibold ${
-                            done ? 'text-green-700' : isCurrent ? 'text-[#2563EB]' : 'text-[#64748B]'
+                            done ? 'text-[#34D399]' : isCurrent ? 'text-[#3B82F6]' : 'text-[#737373]'
                           }`}
                         >
                           {done ? 'Done' : isCurrent ? 'Current' : 'Upcoming'}
@@ -280,18 +283,18 @@ export function DashboardPage() {
             )}
           </div>
 
-          <div className="rounded-lg border border-violet-200 bg-violet-50/40 p-5 flex items-start justify-between gap-4 shadow-[0_1px_2px_rgba(20,36,58,0.04)]">
+          <div className="rounded-xl border border-[#A78BFA]/35 bg-[#1D2951] p-5 flex items-start justify-between gap-4">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-700">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A78BFA]">
                 <Sparkles className="w-4 h-4" /> AI Application Assistant (Demo)
               </div>
-              <h3 className="text-base font-bold text-[#14243A]">Simplify requirements &amp; draft resumes</h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">
+              <h3 className="text-base font-bold text-[#F5F5F5]">Simplify requirements &amp; draft resumes</h3>
+              <p className="text-xs text-[#C4CDE7] leading-relaxed">
                 Ask for plain-English explanations, resume checklists, or cover letter drafts tailored to any opportunity.
               </p>
               <Link
                 to="/assistant"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-violet-700 hover:underline pt-1"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#A78BFA] hover:underline pt-1"
               >
                 Launch AI Assistant <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -302,4 +305,3 @@ export function DashboardPage() {
     </AppShell>
   );
 }
-

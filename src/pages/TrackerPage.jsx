@@ -53,6 +53,9 @@ export function TrackerPage() {
     setEditEntry(null);
   };
 
+  const inputCls =
+    'w-full px-3 py-2 rounded-lg bg-[#181818] border border-[#343434] text-sm text-[#F5F5F5] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/40 focus:border-[#3B82F6]';
+
   return (
     <AppShell
       title="Application Tracker"
@@ -74,8 +77,8 @@ export function TrackerPage() {
                   onClick={() => setActiveTab(status)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                     activeTab === status
-                      ? 'bg-[#173B73] text-white border-[#173B73]'
-                      : 'bg-white text-[#64748B] border-[#E2E8F0] hover:text-[#172B4D]'
+                      ? 'bg-[#313D68] text-[#F5F5F5] border-[#56648C]'
+                      : 'bg-[#242424] text-[#A3A3A3] border-[#343434] hover:text-[#F5F5F5] hover:border-[#56648C]'
                   }`}
                 >
                   {status} ({count})
@@ -87,7 +90,7 @@ export function TrackerPage() {
           <button
             type="button"
             onClick={() => setAddModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#173B73] text-white text-xs font-semibold hover:bg-[#14243A] shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-[#F5F5F5] text-xs font-semibold shrink-0 transition-colors"
           >
             <Plus className="w-4 h-4" /> Add Opportunity
           </button>
@@ -95,17 +98,17 @@ export function TrackerPage() {
 
         {/* Entries List */}
         {visibleEntries.length === 0 ? (
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-10 text-center space-y-3">
-            <p className="text-base font-semibold text-[#14243A]">
+          <div className="rounded-xl border border-[#343434] bg-[#242424] p-10 text-center space-y-3">
+            <p className="text-base font-semibold text-[#F5F5F5]">
               No applications in &ldquo;{activeTab}&rdquo;
             </p>
-            <p className="text-sm text-[#64748B]">
+            <p className="text-sm text-[#A3A3A3]">
               Add an opportunity to start tracking deadlines, statuses, and personal notes.
             </p>
             <button
               type="button"
               onClick={() => setAddModalOpen(true)}
-              className="px-4 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-semibold"
+              className="px-4 py-2 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-[#F5F5F5] text-xs font-semibold transition-colors"
             >
               Add to Tracker
             </button>
@@ -115,26 +118,26 @@ export function TrackerPage() {
             {visibleEntries.map(({ opportunity, opportunityId, status, notes, updatedAt }) => (
               <div
                 key={opportunityId}
-                className="rounded-xl border border-[#E2E8F0] bg-white p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="rounded-xl border border-[#343434] bg-[#242424] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-[#56648C] transition-colors"
               >
                 <div className="space-y-1.5 min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] font-semibold text-[#173B73]">
+                    <span className="px-2 py-0.5 rounded bg-[#1D2951] border border-[#56648C] text-[11px] font-semibold text-[#C4CDE7]">
                       {opportunity.category}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs text-[#64748B]">
+                    <span className="inline-flex items-center gap-1 text-xs text-[#A3A3A3]">
                       <Calendar className="w-3.5 h-3.5" /> Deadline: {opportunity.deadline}
                     </span>
-                    <span className="text-[11px] text-[#64748B]">• Updated {updatedAt}</span>
+                    <span className="text-[11px] text-[#737373]">• Updated {updatedAt}</span>
                   </div>
-                  <h2 className="text-base font-bold text-[#14243A]">
-                    <Link to={`/opportunities/${opportunity.id}`} className="hover:text-[#2563EB]">
+                  <h2 className="text-base font-bold text-[#F5F5F5]">
+                    <Link to={`/opportunities/${opportunity.id}`} className="hover:text-[#3B82F6] transition-colors">
                       {opportunity.title}
                     </Link>
                   </h2>
-                  <p className="text-xs text-[#64748B]">{opportunity.organization}</p>
+                  <p className="text-xs text-[#A3A3A3]">{opportunity.organization}</p>
                   {notes && (
-                    <p className="text-xs text-[#172B4D] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg px-3 py-2 mt-2">
+                    <p className="text-xs text-[#C4CDE7] bg-[#1D2951] border border-[#56648C]/70 rounded-lg px-3 py-2 mt-2">
                       {notes}
                     </p>
                   )}
@@ -145,7 +148,7 @@ export function TrackerPage() {
                     aria-label={`Update status for ${opportunity.title}`}
                     value={status}
                     onChange={(e) => upsertTrackedApplication(opportunityId, e.target.value, notes)}
-                    className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-semibold bg-white text-[#14243A]"
+                    className="px-3 py-1.5 rounded-lg border border-[#343434] text-xs font-semibold bg-[#181818] text-[#F5F5F5] focus:outline-none focus:border-[#3B82F6]"
                   >
                     {STATUSES.map((s) => (
                       <option key={s} value={s}>{s}</option>
@@ -157,7 +160,7 @@ export function TrackerPage() {
                     onClick={() => {
                       setEditEntry({ opportunityId, status, title: opportunity.title, notes: notes || '' });
                     }}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-medium text-[#172B4D] hover:bg-[#F8FAFC]"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#343434] bg-[#2B2B2B] text-xs font-medium text-[#F5F5F5] hover:border-[#56648C] transition-colors"
                   >
                     <Edit3 className="w-3.5 h-3.5" /> Notes
                   </button>
@@ -166,7 +169,7 @@ export function TrackerPage() {
                     type="button"
                     onClick={() => removeTrackedApplication(opportunityId)}
                     aria-label={`Remove ${opportunity.title} from tracker`}
-                    className="p-1.5 rounded-lg border border-[#E2E8F0] text-[#64748B] hover:text-red-600 hover:bg-red-50"
+                    className="p-1.5 rounded-lg border border-[#343434] bg-[#2B2B2B] text-[#A3A3A3] hover:text-[#F87171] hover:border-[#F87171]/40 transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -181,14 +184,14 @@ export function TrackerPage() {
       <ModalDialog open={addModalOpen} onClose={() => setAddModalOpen(false)} title="Track an Opportunity">
         <form onSubmit={handleAddSubmit} className="space-y-4">
           <div>
-            <label htmlFor="track-opp" className="block text-xs font-semibold text-[#14243A] mb-1.5">
+            <label htmlFor="track-opp" className="block text-xs font-semibold text-[#F5F5F5] mb-1.5">
               Opportunity
             </label>
             <select
               id="track-opp"
               value={newOppId}
               onChange={(e) => setNewOppId(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-sm bg-white"
+              className={inputCls}
             >
               {opportunities.map((o) => (
                 <option key={o.id} value={o.id}>
@@ -198,14 +201,14 @@ export function TrackerPage() {
             </select>
           </div>
           <div>
-            <label htmlFor="track-status" className="block text-xs font-semibold text-[#14243A] mb-1.5">
+            <label htmlFor="track-status" className="block text-xs font-semibold text-[#F5F5F5] mb-1.5">
               Initial Status
             </label>
             <select
               id="track-status"
               value={newStatus}
               onChange={(e) => setNewStatus(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-sm bg-white"
+              className={inputCls}
             >
               {STATUSES.map((s) => (
                 <option key={s} value={s}>{s}</option>
@@ -213,7 +216,7 @@ export function TrackerPage() {
             </select>
           </div>
           <div>
-            <label htmlFor="track-notes" className="block text-xs font-semibold text-[#14243A] mb-1.5">
+            <label htmlFor="track-notes" className="block text-xs font-semibold text-[#F5F5F5] mb-1.5">
               Notes (optional)
             </label>
             <textarea
@@ -222,20 +225,20 @@ export function TrackerPage() {
               value={newNotes}
               onChange={(e) => setNewNotes(e.target.value)}
               placeholder="e.g., Need bonafide certificate or GitHub README update..."
-              className="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-sm"
+              className={inputCls}
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setAddModalOpen(false)}
-              className="px-4 py-2 rounded-lg border border-[#E2E8F0] text-xs font-semibold"
+              className="px-4 py-2 rounded-lg border border-[#343434] bg-[#2B2B2B] text-[#A3A3A3] text-xs font-semibold hover:text-[#F5F5F5]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#173B73] text-white text-xs font-semibold"
+              className="px-4 py-2 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-[#F5F5F5] text-xs font-semibold transition-colors"
             >
               Save to Tracker
             </button>
@@ -255,19 +258,19 @@ export function TrackerPage() {
             value={editNotes}
             onChange={(e) => setEditNotes(e.target.value)}
             aria-label="Application notes"
-            className="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-sm"
+            className={inputCls}
           />
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setEditEntry(null)}
-              className="px-4 py-2 rounded-lg border border-[#E2E8F0] text-xs font-semibold"
+              className="px-4 py-2 rounded-lg border border-[#343434] bg-[#2B2B2B] text-[#A3A3A3] text-xs font-semibold hover:text-[#F5F5F5]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#173B73] text-white text-xs font-semibold"
+              className="px-4 py-2 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-[#F5F5F5] text-xs font-semibold transition-colors"
             >
               Save Notes
             </button>
@@ -277,4 +280,3 @@ export function TrackerPage() {
     </AppShell>
   );
 }
-
