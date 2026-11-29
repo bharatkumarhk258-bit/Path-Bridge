@@ -1,0 +1,305 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import {
+  Target,
+  Bookmark,
+  ClipboardCheck,
+  Clock,
+  ArrowRight,
+  Route,
+  Sparkles,
+  CheckCircle2,
+} from 'lucide-react';
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Cell,
+} from 'recharts';
+import { AppShell } from '../components/AppShell';
+import { OpportunityCard } from '../components/OpportunityCard';
+import { useApp } from '../context/AppContext';
+
+import { buildGapRoadmap } from '../utils/matchingEngine';
+
+export function DashboardPage() {
+  const {
+    profile,
+    profileCompletion,
+    opportunities,
+    savedIds,
+    trackedApplications,
+    roadmapCompletedSteps,
+  } = useApp();
+
+  const topMatches = opportunities.slice(0, 4);
+  const topTarget = opportunities[0];
+  const topRoadmap = topTarget ? buildGapRoadmap(profile, topTarget, topTarget.match) : null;
+  const topCompleted = topTarget ? roadmapCompletedSteps[topTarget.id] || [] : [];
+  const firstIncompleteIdx = topRoadmap
+    ? topRoadmap.steps.findIndex((s) => !topCompleted.includes(s.id))
+    : -1;
+  const strongMatchesCount = opportunities.filter((o) => o.match.matchPercentage >= 65).length;
+
+  const upcomingDeadlines = opportunities
+    .filter((o) => {
+      const days = Math.ceil((new Date(o.deadline) - Date.now()) / (1000 * 60 * 60 * 24));
+      return days >= 0 && days <= 25;
+    })
+    .slice(0, 4);
+
+  // Determine "Your next best step"
+  const nextBestStep =
+    profileCompletion.score < 100
+      ? {
+          title: 'Complete your student profile',
+          desc: `Add ${profileCompletion.missing[0]} to improve matching accuracy.`,
+          cta: 'Update profile',
+          to: '/profile',
+        }
+      : !profile.documents?.githubReady
+        ? {
+            title: 'Bridge skill gaps for Data Science Internships',
+            desc: 'Learn Pandas basics and organize 1 GitHub project to unlock 90%+ match scores.',
+            cta: 'Open Gap Roadmap',
+            to: '/roadmap',
+          }
+        : {
+            title: 'Apply before upcoming deadlines',
+            desc: `${upcomingDeadlines[0]?.title || 'A matched opportunity'} closes on ${upcomingDeadlines[0]?.deadline || 'soon'}.`,
+            cta: 'Review applications',
+            to: '/tracker',
+          };
+
+  const trackerChartData = [
+    { name: 'Saved', count: trackedApplications.filter((a) => a.status === 'Saved').length, color: '#64748B' },
+    { name: 'Preparing', count: trackedApplications.filter((a) => a.status === 'Preparing').length, color: '#2563EB' },
+    { name: 'Applied', count: trackedApplications.filter((a) => a.status === 'Applied').length, color: '#173B73' },
+    { name: 'Interview', count: trackedApplications.filter((a) => a.status === 'Interview').length, color: '#7C3AED' },
+    { name: 'Selected', count: trackedApplications.filter((a) => a.status === 'Selected').length, color: '#22C55E' },
+  ];
+
+  return (
+    <AppShell
+      title={`Welcome back, ${profile?.name || 'Student'}`}
+      subtitle={
+        profile?.isDemo
+          ? 'Demo Mode: Viewing personalized matches for Aarav Sharma (BTech Computer Science, Year 2, India).'
+          : `${profile?.degree || ''} ${profile?.branch || ''} • Year ${profile?.currentYear || ''}`
+      }
+    >
+      <div className="space-y-6">
+        {/* 1. Welcome, Profile Score & Your Next Best Step */}
+        <div className="grid lg:grid-cols-12 gap-5">
+          <div className="lg:col-span-8 rounded-xl border border-[#E2E8F0] bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E]" />
+                Your next best step
+              </span>
+              <h2 className="text-lg font-bold text-[#14243A]">{nextBestStep.title}</h2>
+              <p className="text-sm text-[#64748B]">{nextBestStep.desc}</p>
+            </div>
+            <Link
+              to={nextBestStep.to}
+              className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#173B73] text-white text-sm font-semibold hover:bg-[#14243A] transition-colors"
+            >
+              {nextBestStep.cta}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="lg:col-span-4 rounded-xl border border-[#E2E8F0] bg-white p-5 flex flex-col justify-between">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold text-[#64748B]">Profile Completion</span>
+              <span className="text-lg font-extrabold text-[#173B73]">{profileCompletion.score}%</span>
+            </div>
+            <div className="w-full h-2 rounded-full bg-[#E2E8F0] overflow-hidden my-2.5">
+              <div
+                className="h-full bg-[#22C55E] rounded-full transition-all"
+                style={{ width: `${profileCompletion.score}%` }}
+              />
+            </div>
+            <p className="text-xs text-[#64748B]">
+              {profileCompletion.missing.length === 0
+                ? 'All core profile fields completed.'
+                : `Missing: ${profileCompletion.missing.slice(0, 2).join(', ')}`}
+            </p>
+          </div>
+        </div>
+
+        {/* Statistics */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { label: 'Matched Opportunities', value: strongMatchesCount, icon: Target, sub: '65%+ match score' },
+            { label: 'Saved Opportunities', value: savedIds.length, icon: Bookmark, sub: 'Bookmarked' },
+            { label: 'Applications Tracked', value: trackedApplications.length, icon: ClipboardCheck, sub: 'Active pipeline' },
+            { label: 'Upcoming Deadlines', value: upcomingDeadlines.length, icon: Clock, sub: 'Within 25 days' },
+          ].map((stat) => {
+            const Icon = stat.icon;
+            return (
+              <div key={stat.label} className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                <div className="flex items-center justify-between text-[#64748B] mb-2">
+                  <span className="text-xs font-medium">{stat.label}</span>
+                  <Icon className="w-4 h-4 text-[#173B73]" />
+                </div>
+                <p className="text-2xl font-extrabold text-[#14243A]">{stat.value}</p>
+                <p className="text-[11px] text-[#64748B] mt-0.5">{stat.sub}</p>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* 2. Opportunities Selected For You */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-lg font-bold text-[#14243A]">Opportunities selected for you</h2>
+              <p className="text-xs text-[#64748B]">
+                Ranked by our transparent rule-based matching engine (demo dataset).
+              </p>
+            </div>
+            <Link to="/discover" className="text-sm font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1">
+              Explore all <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            {topMatches.map((opp) => (
+              <OpportunityCard key={opp.id} opportunity={opp} />
+            ))}
+          </div>
+        </section>
+
+        {/* 3 & 4. Deadline Awareness + Application Progress */}
+        <div className="grid lg:grid-cols-12 gap-5">
+          <div className="lg:col-span-6 rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-bold text-[#14243A]">Deadline awareness</h2>
+              <Link to="/discover?sort=deadline" className="text-xs font-semibold text-[#2563EB] hover:underline">
+                View by deadline
+              </Link>
+            </div>
+            <div className="divide-y divide-[#E2E8F0]">
+              {upcomingDeadlines.map((opp) => (
+                <Link
+                  key={opp.id}
+                  to={`/opportunities/${opp.id}`}
+                  className="py-3 flex items-center justify-between gap-3 hover:bg-[#F8FAFC] -mx-2 px-2 rounded-lg transition-colors"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[#14243A] truncate">{opp.title}</p>
+                    <p className="text-xs text-[#64748B]">{opp.organization} • {opp.category}</p>
+                  </div>
+                  <span className="shrink-0 px-2.5 py-1 rounded bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
+                    {opp.deadline}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-bold text-[#14243A]">Application progress</h2>
+              <Link to="/tracker" className="text-xs font-semibold text-[#2563EB] hover:underline">
+                Open tracker
+              </Link>
+            </div>
+            <div className="h-52 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={trackerChartData} margin={{ top: 8, right: 8, left: -24, bottom: 0 }}>
+                  <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                  <Tooltip
+                    contentStyle={{
+                      borderRadius: '8px',
+                      border: '1px solid #E2E8F0',
+                      fontSize: '12px',
+                    }}
+                  />
+                  <Bar dataKey="count" radius={[6, 6, 0, 0]}>
+                    {trackerChartData.map((entry) => (
+                      <Cell key={entry.name} fill={entry.color} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+
+        {/* 5 & 6. Skill Gap Roadmap Preview & AI Assistance */}
+        <div className="grid md:grid-cols-2 gap-5">
+          <div className="rounded-lg border border-[#E2E8F0] bg-white p-5 space-y-3.5 shadow-[0_1px_2px_rgba(20,36,58,0.04)]">
+            <div className="flex items-center justify-between">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#173B73]">
+                <Route className="w-4 h-4" /> Gap-to-Opportunity Roadmap Preview
+              </div>
+              <Link
+                to="/roadmap"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:underline"
+              >
+                Full roadmap <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+            {topRoadmap && (
+              <>
+                <p className="text-xs text-[#64748B]">
+                  Target: <strong className="text-[#14243A]">{topRoadmap.targetTitle}</strong>
+                </p>
+                <ol className="space-y-2">
+                  {topRoadmap.steps.slice(0, 3).map((step, idx) => {
+                    const done = topCompleted.includes(step.id);
+                    const isCurrent = !done && idx === firstIncompleteIdx;
+                    return (
+                      <li key={step.id} className="flex items-center gap-2.5 text-xs">
+                        <span
+                          className={`w-2 h-2 rounded-full shrink-0 ${
+                            done ? 'bg-[#22C55E]' : isCurrent ? 'bg-[#2563EB]' : 'bg-[#CBD5E1]'
+                          }`}
+                        />
+                        <span className={`flex-1 truncate ${done ? 'line-through text-[#64748B]' : 'text-[#14243A] font-medium'}`}>
+                          {step.title}
+                        </span>
+                        <span
+                          className={`text-[10px] font-semibold ${
+                            done ? 'text-green-700' : isCurrent ? 'text-[#2563EB]' : 'text-[#64748B]'
+                          }`}
+                        >
+                          {done ? 'Done' : isCurrent ? 'Current' : 'Upcoming'}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </>
+            )}
+          </div>
+
+          <div className="rounded-lg border border-violet-200 bg-violet-50/40 p-5 flex items-start justify-between gap-4 shadow-[0_1px_2px_rgba(20,36,58,0.04)]">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-700">
+                <Sparkles className="w-4 h-4" /> AI Application Assistant (Demo)
+              </div>
+              <h3 className="text-base font-bold text-[#14243A]">Simplify requirements &amp; draft resumes</h3>
+              <p className="text-xs text-[#64748B] leading-relaxed">
+                Ask for plain-English explanations, resume checklists, or cover letter drafts tailored to any opportunity.
+              </p>
+              <Link
+                to="/assistant"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-violet-700 hover:underline pt-1"
+              >
+                Launch AI Assistant <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </AppShell>
+  );
+}
+
