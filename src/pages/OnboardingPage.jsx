@@ -100,21 +100,20 @@ export function OnboardingPage() {
     setStep((s) => Math.min(s + 1, STEPS.length - 1));
   };
 
-  const inputCls =
-    'w-full px-3.5 py-2 rounded-lg bg-[#181818] border border-[#343434] text-sm text-[#F5F5F5] placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/40 focus:border-[#3B82F6]';
+  const inputCls = 'input';
 
   return (
-    <div className="min-h-screen bg-[#100F0F] text-[#F5F5F5] py-8 px-4">
+    <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-text-primary)] py-8 px-4">
       <div className="max-w-3xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
-          <Logo dark />
-          <span className="text-xs font-medium text-[#A3A3A3]">
+          <Logo />
+          <span className="text-xs font-medium text-[var(--color-text-secondary)]">
             Step {step + 1} of {STEPS.length}
           </span>
         </div>
 
         {/* Stepper */}
-        <div className="rounded-xl border border-[#343434] bg-[#242424] p-4">
+        <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
           <div className="grid grid-cols-5 gap-2">
             {STEPS.map((label, idx) => {
               const done = idx < step;
@@ -128,12 +127,12 @@ export function OnboardingPage() {
                 >
                   <div
                     className={`h-1.5 rounded-full mb-2 transition-colors ${
-                      done ? 'bg-[#34D399]' : active ? 'bg-[#3B82F6]' : 'bg-[#343434]'
+                      done ? 'bg-[var(--color-success)]' : active ? 'bg-[var(--color-accent)]' : 'bg-[var(--color-border)]'
                     }`}
                   />
                   <span
                     className={`text-[11px] font-medium block truncate ${
-                      active ? 'text-[#F5F5F5] font-semibold' : 'text-[#A3A3A3]'
+                      active ? 'text-[var(--color-text-primary)] font-semibold' : 'text-[var(--color-text-secondary)]'
                     }`}
                   >
                     {label}
@@ -145,18 +144,18 @@ export function OnboardingPage() {
         </div>
 
         {/* Step Card */}
-        <div className="rounded-xl border border-[#343434] bg-[#242424] p-6 sm:p-8 shadow-xl">
+        <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8 shadow-xl">
           {step === 0 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-xl font-bold text-[#F5F5F5]">Basic academic profile</h1>
-                <p className="text-sm text-[#A3A3A3] mt-1">
+                <h1 className="text-xl font-bold text-[var(--color-text-primary)]">Basic academic profile</h1>
+                <p className="text-sm text-[var(--color-text-secondary)] mt-1">
                   Used to evaluate eligibility criteria and personalise your matches.
                 </p>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="ob-name" className="block text-xs font-semibold text-[#F5F5F5] mb-1.5">Full Name</label>
+                  <label htmlFor="ob-name" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1.5">Full Name</label>
                   <input
                     id="ob-name"
                     type="text"
@@ -166,7 +165,7 @@ export function OnboardingPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="ob-college" className="block text-xs font-semibold text-[#F5F5F5] mb-1.5">College / University</label>
+                  <label htmlFor="ob-college" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1.5">College / University</label>
                   <input
                     id="ob-college"
                     type="text"
@@ -177,7 +176,7 @@ export function OnboardingPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="ob-degree" className="block text-xs font-semibold text-[#F5F5F5] mb-1.5">Degree</label>
+                  <label htmlFor="ob-degree" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1.5">Degree</label>
                   <select
                     id="ob-degree"
                     value={form.degree}
@@ -194,7 +193,7 @@ export function OnboardingPage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="ob-branch" className="block text-xs font-semibold text-[#F5F5F5] mb-1.5">Branch / Major</label>
+                  <label htmlFor="ob-branch" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1.5">Branch / Major</label>
                   <input
                     id="ob-branch"
                     type="text"
@@ -205,7 +204,7 @@ export function OnboardingPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="ob-year" className="block text-xs font-semibold text-[#F5F5F5] mb-1.5">Current Year</label>
+                  <label htmlFor="ob-year" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1.5">Current Year</label>
                   <select
                     id="ob-year"
                     value={form.currentYear}
@@ -219,7 +218,7 @@ export function OnboardingPage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="ob-grad" className="block text-xs font-semibold text-[#F5F5F5] mb-1.5">Graduation Year</label>
+                  <label htmlFor="ob-grad" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1.5">Graduation Year</label>
                   <input
                     id="ob-grad"
                     type="number"
@@ -229,7 +228,7 @@ export function OnboardingPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="ob-location" className="block text-xs font-semibold text-[#F5F5F5] mb-1.5">Location</label>
+                  <label htmlFor="ob-location" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1.5">Location</label>
                   <input
                     id="ob-location"
                     type="text"
@@ -240,7 +239,7 @@ export function OnboardingPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="ob-cgpa" className="block text-xs font-semibold text-[#F5F5F5] mb-1.5">Current CGPA (optional)</label>
+                  <label htmlFor="ob-cgpa" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1.5">Current CGPA (optional)</label>
                   <input
                     id="ob-cgpa"
                     type="number"
@@ -260,8 +259,8 @@ export function OnboardingPage() {
           {step === 1 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-xl font-bold text-[#F5F5F5]">Your skills</h1>
-                <p className="text-sm text-[#A3A3A3] mt-1">
+                <h1 className="text-xl font-bold text-[var(--color-text-primary)]">Your skills</h1>
+                <p className="text-sm text-[var(--color-text-secondary)] mt-1">
                   Skills carry 40% weight in PathBridge&apos;s matching engine. Select or add custom skills.
                 </p>
               </div>
@@ -276,8 +275,8 @@ export function OnboardingPage() {
                       onClick={() => toggleItem('skills', skill)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                         selected
-                          ? 'bg-[#313D68] text-[#F5F5F5] border-[#56648C]'
-                          : 'bg-[#2B2B2B] text-[#A3A3A3] border-[#343434] hover:text-[#F5F5F5] hover:border-[#56648C]'
+                          ? 'bg-[var(--color-secondary-bg)] text-[var(--color-secondary-text)] border-[var(--color-secondary-border)]'
+                          : 'bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-secondary-border)]'
                       }`}
                     >
                       {skill}
@@ -297,7 +296,7 @@ export function OnboardingPage() {
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-[#F5F5F5] text-sm font-semibold inline-flex items-center gap-1 shrink-0 transition-colors"
+                  className="btn-primary shrink-0"
                 >
                   <Plus className="w-4 h-4" /> Add
                 </button>
@@ -305,21 +304,21 @@ export function OnboardingPage() {
 
               {form.skills.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold text-[#A3A3A3] mb-2">
+                  <p className="text-xs font-semibold text-[var(--color-text-secondary)] mb-2">
                     Selected ({form.skills.length}):
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {form.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1D2951] text-[#C4CDE7] border border-[#56648C] text-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--color-secondary-bg)] text-[var(--color-secondary-text)] border border-[var(--color-secondary-border)] text-xs font-medium"
                       >
                         {skill}
                         <button
                           type="button"
                           onClick={() => toggleItem('skills', skill)}
                           aria-label={`Remove ${skill}`}
-                          className="hover:text-[#F87171]"
+                          className="hover:text-[var(--color-error)]"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -334,8 +333,8 @@ export function OnboardingPage() {
           {step === 2 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-xl font-bold text-[#F5F5F5]">Your interests</h1>
-                <p className="text-sm text-[#A3A3A3] mt-1">
+                <h1 className="text-xl font-bold text-[var(--color-text-primary)]">Your interests</h1>
+                <p className="text-sm text-[var(--color-text-secondary)] mt-1">
                   Tell us which types of opportunities and domains excite you.
                 </p>
               </div>
@@ -349,8 +348,8 @@ export function OnboardingPage() {
                       onClick={() => toggleItem('interests', interest)}
                       className={`px-3.5 py-2 rounded-lg text-sm font-medium border transition-colors ${
                         selected
-                          ? 'bg-[#313D68] text-[#F5F5F5] border-[#56648C]'
-                          : 'bg-[#2B2B2B] text-[#A3A3A3] border-[#343434] hover:text-[#F5F5F5] hover:border-[#56648C]'
+                          ? 'bg-[var(--color-secondary-bg)] text-[var(--color-secondary-text)] border-[var(--color-secondary-border)]'
+                          : 'bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-secondary-border)]'
                       }`}
                     >
                       {interest}
@@ -364,15 +363,15 @@ export function OnboardingPage() {
           {step === 3 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-xl font-bold text-[#F5F5F5]">Opportunity preferences</h1>
-                <p className="text-sm text-[#A3A3A3] mt-1">
+                <h1 className="text-xl font-bold text-[var(--color-text-primary)]">Opportunity preferences</h1>
+                <p className="text-sm text-[var(--color-text-secondary)] mt-1">
                   Set your preferred work mode, categories, and stipend filter.
                 </p>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="pref-mode" className="block text-xs font-semibold text-[#F5F5F5] mb-1.5">
+                  <label htmlFor="pref-mode" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1.5">
                     Remote or Onsite
                   </label>
                   <select
@@ -394,7 +393,7 @@ export function OnboardingPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="pref-loc" className="block text-xs font-semibold text-[#F5F5F5] mb-1.5">
+                  <label htmlFor="pref-loc" className="block text-xs font-semibold text-[var(--color-text-primary)] mb-1.5">
                     Preferred Location
                   </label>
                   <input
@@ -413,7 +412,7 @@ export function OnboardingPage() {
               </div>
 
               <div>
-                <p className="text-xs font-semibold text-[#F5F5F5] mb-2">Preferred Categories</p>
+                <p className="text-xs font-semibold text-[var(--color-text-primary)] mb-2">Preferred Categories</p>
                 <div className="flex flex-wrap gap-2">
                   {['Internships', 'Scholarships', 'Hackathons', 'Fellowships', 'Research', 'Courses'].map((cat) => {
                     const active = form.preferences.categories.includes(cat);
@@ -424,8 +423,8 @@ export function OnboardingPage() {
                         onClick={() => togglePrefCategory(cat)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                           active
-                            ? 'bg-[#313D68] text-[#F5F5F5] border-[#56648C]'
-                            : 'bg-[#2B2B2B] text-[#A3A3A3] border-[#343434] hover:text-[#F5F5F5]'
+                            ? 'bg-[var(--color-secondary-bg)] text-[var(--color-secondary-text)] border-[var(--color-secondary-border)]'
+                            : 'bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:text-[var(--color-text-primary)]'
                         }`}
                       >
                         {cat}
@@ -436,7 +435,7 @@ export function OnboardingPage() {
               </div>
 
               <div className="flex flex-wrap gap-6 pt-2">
-                <label className="inline-flex items-center gap-2 text-sm text-[#F5F5F5] cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-sm text-[var(--color-text-primary)] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={form.preferences.paidOnly}
@@ -446,13 +445,13 @@ export function OnboardingPage() {
                         preferences: { ...form.preferences, paidOnly: e.target.checked },
                       })
                     }
-                    className="rounded border-[#343434] bg-[#181818] accent-[#34D399]"
+                    className="rounded border-[var(--color-border)] bg-[var(--color-surface-elevated)] accent-[var(--color-success)]"
                   />
                   <span>Prefer paid / funded opportunities only</span>
                 </label>
 
                 <div className="flex items-center gap-2 text-sm">
-                  <label htmlFor="pref-deadline" className="text-[#A3A3A3]">Deadline focus:</label>
+                  <label htmlFor="pref-deadline" className="text-[var(--color-text-secondary)]">Deadline focus:</label>
                   <select
                     id="pref-deadline"
                     value={form.preferences.deadlineWindow}
@@ -462,7 +461,7 @@ export function OnboardingPage() {
                         preferences: { ...form.preferences, deadlineWindow: e.target.value },
                       })
                     }
-                    className="px-2.5 py-1 rounded-lg bg-[#181818] border border-[#343434] text-sm text-[#F5F5F5]"
+                    className="input w-auto px-2.5 py-1 text-sm"
                   >
                     <option value="14days">Next 14 days</option>
                     <option value="30days">Next 30 days</option>
@@ -477,31 +476,31 @@ export function OnboardingPage() {
             <div className="space-y-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <h1 className="text-xl font-bold text-[#F5F5F5]">Profile completion summary</h1>
-                  <p className="text-sm text-[#A3A3A3] mt-1">
+                  <h1 className="text-xl font-bold text-[var(--color-text-primary)]">Profile completion summary</h1>
+                  <p className="text-sm text-[var(--color-text-secondary)] mt-1">
                     Review your details and save to generate your Opportunity DNA matches.
                   </p>
                 </div>
-                <span className="text-2xl font-extrabold text-[#34D399]">{completion.score}%</span>
+                <span className="text-2xl font-extrabold text-[var(--color-success)]">{completion.score}%</span>
               </div>
 
-              <div className="w-full h-2.5 rounded-full bg-[#181818] border border-[#343434] overflow-hidden">
+              <div className="w-full h-2.5 rounded-full bg-[var(--color-surface-elevated)] border border-[var(--color-border)] overflow-hidden">
                 <div
-                  className="h-full bg-[#34D399] transition-all"
+                  className="h-full bg-[var(--color-success)] transition-all"
                   style={{ width: `${completion.score}%` }}
                 />
               </div>
 
-              <div className="rounded-lg bg-[#181818] border border-[#343434] p-4 text-sm text-[#A3A3A3] space-y-1.5">
-                <p><strong className="text-[#F5F5F5]">Student:</strong> {form.name || 'Not set'} ({form.degree} {form.branch})</p>
-                <p><strong className="text-[#F5F5F5]">College:</strong> {form.college || 'Not set'}</p>
-                <p><strong className="text-[#F5F5F5]">Skills ({form.skills.length}):</strong> {form.skills.join(', ') || 'None added'}</p>
-                <p><strong className="text-[#F5F5F5]">Interests:</strong> {form.interests.join(', ') || 'None added'}</p>
-                <p><strong className="text-[#F5F5F5]">Work mode:</strong> {form.preferences.workMode}</p>
+              <div className="rounded-lg bg-[var(--color-surface-elevated)] border border-[var(--color-border)] p-4 text-sm text-[var(--color-text-secondary)] space-y-1.5">
+                <p><strong className="text-[var(--color-text-primary)]">Student:</strong> {form.name || 'Not set'} ({form.degree} {form.branch})</p>
+                <p><strong className="text-[var(--color-text-primary)]">College:</strong> {form.college || 'Not set'}</p>
+                <p><strong className="text-[var(--color-text-primary)]">Skills ({form.skills.length}):</strong> {form.skills.join(', ') || 'None added'}</p>
+                <p><strong className="text-[var(--color-text-primary)]">Interests:</strong> {form.interests.join(', ') || 'None added'}</p>
+                <p><strong className="text-[var(--color-text-primary)]">Work mode:</strong> {form.preferences.workMode}</p>
               </div>
 
               {completion.missing.length > 0 && (
-                <p className="text-xs text-[#FBBF24] bg-[#FBBF24]/15 border border-[#FBBF24]/35 rounded-lg p-3">
+                <p className="text-xs text-[var(--color-warning)] bg-[var(--color-warning-bg)] border border-[var(--color-warning)]/35 rounded-lg p-3">
                   Optional items you can still add: {completion.missing.join(', ')}.
                 </p>
               )}
@@ -509,9 +508,9 @@ export function OnboardingPage() {
           )}
 
           {/* Footer Navigation */}
-          <div className="mt-8 pt-5 border-t border-[#343434] flex flex-col gap-3">
+          <div className="mt-8 pt-5 border-t border-[var(--color-border)] flex flex-col gap-3">
             {stepError && (
-              <p className="text-sm text-[#F87171] font-medium text-center rounded-lg bg-[#F87171]/15 border border-[#F87171]/35 px-4 py-2">
+              <p className="text-sm text-[var(--color-error)] font-medium text-center rounded-lg bg-[var(--color-error-bg)] border border-[var(--color-error)]/35 px-4 py-2">
                 {stepError}
               </p>
             )}
@@ -520,7 +519,7 @@ export function OnboardingPage() {
                 type="button"
                 onClick={() => { setStepError(''); setStep((s) => Math.max(0, s - 1)); }}
                 disabled={step === 0}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#343434] bg-[#2B2B2B] text-sm font-medium text-[#F5F5F5] disabled:opacity-40 hover:border-[#56648C]"
+                className="btn-secondary disabled:opacity-40"
               >
                 <ChevronLeft className="w-4 h-4" /> Back
               </button>
@@ -529,7 +528,7 @@ export function OnboardingPage() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-[#F5F5F5] text-sm font-semibold transition-colors"
+                  className="btn-primary"
                 >
                   Next <ChevronRight className="w-4 h-4" />
                 </button>
@@ -537,7 +536,7 @@ export function OnboardingPage() {
                 <button
                   type="button"
                   onClick={handleFinish}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#34D399] text-[#100F0F] text-sm font-bold hover:bg-[#34D399]/90 transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--color-success)] text-white text-sm font-bold hover:opacity-90 transition-colors"
                 >
                   <Check className="w-4 h-4" /> Save &amp; Open Dashboard
                 </button>

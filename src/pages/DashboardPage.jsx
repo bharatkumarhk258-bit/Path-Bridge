@@ -94,36 +94,36 @@ export function DashboardPage() {
       <div className="space-y-6">
         {/* 1. Welcome, Profile Score & Your Next Best Step */}
         <div className="grid lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-8 rounded-xl border border-[#56648C] bg-[#1D2951] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="lg:col-span-8 rounded-xl border border-[var(--color-secondary-border)] bg-[var(--color-secondary-bg)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C4CDE7]">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-secondary-text)]">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-success)]" />
                 Your next best step
               </span>
-              <h2 className="text-lg font-bold text-[#F5F5F5]">{nextBestStep.title}</h2>
-              <p className="text-sm text-[#C4CDE7]">{nextBestStep.desc}</p>
+              <h2 className="text-lg font-bold text-[var(--color-text-primary)]">{nextBestStep.title}</h2>
+              <p className="text-sm text-[var(--color-secondary-text)]">{nextBestStep.desc}</p>
             </div>
             <Link
               to={nextBestStep.to}
-              className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-[#F5F5F5] text-sm font-semibold transition-colors"
+              className="btn-primary shrink-0"
             >
               {nextBestStep.cta}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="lg:col-span-4 rounded-xl border border-[#343434] bg-[#242424] p-5 flex flex-col justify-between">
+          <div className="lg:col-span-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#A3A3A3]">Profile Completion</span>
-              <span className="text-lg font-extrabold text-[#34D399]">{profileCompletion.score}%</span>
+              <span className="text-xs font-semibold text-[var(--color-text-secondary)]">Profile Completion</span>
+              <span className="text-lg font-extrabold text-[var(--color-success)]">{profileCompletion.score}%</span>
             </div>
-            <div className="w-full h-2 rounded-full bg-[#181818] border border-[#343434] overflow-hidden my-2.5">
+            <div className="w-full h-2 rounded-full bg-[var(--color-surface-elevated)] border border-[var(--color-border)] overflow-hidden my-2.5">
               <div
-                className="h-full bg-[#34D399] rounded-full transition-all"
+                className="h-full bg-[var(--color-success)] rounded-full transition-all"
                 style={{ width: `${profileCompletion.score}%` }}
               />
             </div>
-            <p className="text-xs text-[#A3A3A3]">
+            <p className="text-xs text-[var(--color-text-secondary)]">
               {profileCompletion.missing.length === 0
                 ? 'All core profile fields completed.'
                 : `Missing: ${profileCompletion.missing.slice(0, 2).join(', ')}`}
@@ -141,13 +141,13 @@ export function DashboardPage() {
           ].map((stat) => {
             const Icon = stat.icon;
             return (
-              <div key={stat.label} className="rounded-xl border border-[#343434] bg-[#242424] p-4 hover:border-[#56648C] transition-colors">
-                <div className="flex items-center justify-between text-[#A3A3A3] mb-2">
+              <div key={stat.label} className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 hover:border-[var(--color-secondary-border)] transition-colors">
+                <div className="flex items-center justify-between text-[var(--color-text-secondary)] mb-2">
                   <span className="text-xs font-medium">{stat.label}</span>
-                  <Icon className="w-4 h-4 text-[#C4CDE7]" />
+                  <Icon className="w-4 h-4 text-[var(--color-secondary-text)]" />
                 </div>
-                <p className="text-2xl font-extrabold text-[#F5F5F5]">{stat.value}</p>
-                <p className="text-[11px] text-[#737373] mt-0.5">{stat.sub}</p>
+                <p className="text-2xl font-extrabold text-[var(--color-text-primary)]">{stat.value}</p>
+                <p className="text-[11px] text-[var(--color-text-muted)] mt-0.5">{stat.sub}</p>
               </div>
             );
           })}
@@ -157,12 +157,12 @@ export function DashboardPage() {
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-[#F5F5F5]">Opportunities selected for you</h2>
-              <p className="text-xs text-[#A3A3A3]">
+              <h2 className="text-lg font-bold text-[var(--color-text-primary)]">Opportunities selected for you</h2>
+              <p className="text-xs text-[var(--color-text-secondary)]">
                 Ranked by our transparent rule-based matching engine (demo dataset).
               </p>
             </div>
-            <Link to="/discover" className="text-sm font-semibold text-[#3B82F6] hover:text-[#C4CDE7] hover:underline inline-flex items-center gap-1">
+            <Link to="/discover" className="text-sm font-semibold text-[var(--color-accent)] hover:underline inline-flex items-center gap-1">
               Explore all <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -176,25 +176,25 @@ export function DashboardPage() {
 
         {/* 3 & 4. Deadline Awareness + Application Progress */}
         <div className="grid lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-6 rounded-xl border border-[#343434] bg-[#242424] p-5 space-y-4">
+          <div className="lg:col-span-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-[#F5F5F5]">Deadline awareness</h2>
-              <Link to="/discover?sort=deadline" className="text-xs font-semibold text-[#3B82F6] hover:text-[#C4CDE7] hover:underline">
+              <h2 className="text-base font-bold text-[var(--color-text-primary)]">Deadline awareness</h2>
+              <Link to="/discover?sort=deadline" className="text-xs font-semibold text-[var(--color-accent)] hover:underline">
                 View by deadline
               </Link>
             </div>
-            <div className="divide-y divide-[#343434]">
+            <div className="divide-y divide-[var(--color-border)]">
               {upcomingDeadlines.map((opp) => (
                 <Link
                   key={opp.id}
                   to={`/opportunities/${opp.id}`}
-                  className="py-3 flex items-center justify-between gap-3 hover:bg-[#2B2B2B] -mx-2 px-2 rounded-lg transition-colors"
+                  className="py-3 flex items-center justify-between gap-3 hover:bg-[var(--color-surface-hover)] -mx-2 px-2 rounded-lg transition-colors"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#F5F5F5] truncate">{opp.title}</p>
-                    <p className="text-xs text-[#A3A3A3]">{opp.organization} • {opp.category}</p>
+                    <p className="text-sm font-semibold text-[var(--color-text-primary)] truncate">{opp.title}</p>
+                    <p className="text-xs text-[var(--color-text-secondary)]">{opp.organization} • {opp.category}</p>
                   </div>
-                  <span className="shrink-0 px-2.5 py-1 rounded bg-[#FBBF24]/15 border border-[#FBBF24]/35 text-xs font-semibold text-[#FBBF24]">
+                  <span className="shrink-0 px-2.5 py-1 rounded bg-[var(--color-warning-bg)] border border-[var(--color-warning)]/35 text-xs font-semibold text-[var(--color-warning)]">
                     {opp.deadline}
                   </span>
                 </Link>
@@ -202,25 +202,25 @@ export function DashboardPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 rounded-xl border border-[#343434] bg-[#242424] p-5 space-y-4">
+          <div className="lg:col-span-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-[#F5F5F5]">Application progress</h2>
-              <Link to="/tracker" className="text-xs font-semibold text-[#3B82F6] hover:text-[#C4CDE7] hover:underline">
+              <h2 className="text-base font-bold text-[var(--color-text-primary)]">Application progress</h2>
+              <Link to="/tracker" className="text-xs font-semibold text-[var(--color-accent)] hover:underline">
                 Open tracker
               </Link>
             </div>
             <div className="h-52 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={trackerChartData} margin={{ top: 8, right: 8, left: -24, bottom: 0 }}>
-                  <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#A3A3A3' }} axisLine={false} tickLine={false} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#A3A3A3' }} axisLine={false} tickLine={false} />
+                  <XAxis dataKey="name" tick={{ fontSize: 12, fill: 'var(--color-text-secondary)' }} axisLine={false} tickLine={false} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: 'var(--color-text-secondary)' }} axisLine={false} tickLine={false} />
                   <Tooltip
-                    cursor={{ fill: 'rgba(49, 61, 104, 0.25)' }}
+                    cursor={{ fill: 'rgba(59, 130, 246, 0.12)' }}
                     contentStyle={{
                       borderRadius: '8px',
-                      border: '1px solid #56648C',
-                      backgroundColor: '#1D2951',
-                      color: '#F5F5F5',
+                      border: '1px solid var(--color-border)',
+                      backgroundColor: 'var(--color-surface-elevated)',
+                      color: 'var(--color-text-primary)',
                       fontSize: '12px',
                     }}
                   />
@@ -237,22 +237,22 @@ export function DashboardPage() {
 
         {/* 5 & 6. Skill Gap Roadmap Preview & AI Assistance */}
         <div className="grid md:grid-cols-2 gap-5">
-          <div className="rounded-xl border border-[#343434] bg-[#242424] p-5 space-y-3.5">
+          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 space-y-3.5">
             <div className="flex items-center justify-between">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C4CDE7]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-secondary-text)]">
                 <Route className="w-4 h-4" /> Gap-to-Opportunity Roadmap Preview
               </div>
               <Link
                 to="/roadmap"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#3B82F6] hover:text-[#C4CDE7] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-accent)] hover:underline"
               >
                 Full roadmap <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
             {topRoadmap && (
               <>
-                <p className="text-xs text-[#A3A3A3]">
-                  Target: <strong className="text-[#F5F5F5]">{topRoadmap.targetTitle}</strong>
+                <p className="text-xs text-[var(--color-text-secondary)]">
+                  Target: <strong className="text-[var(--color-text-primary)]">{topRoadmap.targetTitle}</strong>
                 </p>
                 <ol className="space-y-2">
                   {topRoadmap.steps.slice(0, 3).map((step, idx) => {
@@ -262,15 +262,15 @@ export function DashboardPage() {
                       <li key={step.id} className="flex items-center gap-2.5 text-xs">
                         <span
                           className={`w-2 h-2 rounded-full shrink-0 ${
-                            done ? 'bg-[#34D399]' : isCurrent ? 'bg-[#3B82F6]' : 'bg-[#343434]'
+                            done ? 'bg-[var(--color-success)]' : isCurrent ? 'bg-[var(--color-accent)]' : 'bg-[var(--color-border)]'
                           }`}
                         />
-                        <span className={`flex-1 truncate ${done ? 'line-through text-[#737373]' : 'text-[#F5F5F5] font-medium'}`}>
+                        <span className={`flex-1 truncate ${done ? 'line-through text-[var(--color-text-muted)]' : 'text-[var(--color-text-primary)] font-medium'}`}>
                           {step.title}
                         </span>
                         <span
                           className={`text-[10px] font-semibold ${
-                            done ? 'text-[#34D399]' : isCurrent ? 'text-[#3B82F6]' : 'text-[#737373]'
+                            done ? 'text-[var(--color-success)]' : isCurrent ? 'text-[var(--color-accent)]' : 'text-[var(--color-text-muted)]'
                           }`}
                         >
                           {done ? 'Done' : isCurrent ? 'Current' : 'Upcoming'}
@@ -283,18 +283,18 @@ export function DashboardPage() {
             )}
           </div>
 
-          <div className="rounded-xl border border-[#A78BFA]/35 bg-[#1D2951] p-5 flex items-start justify-between gap-4">
+          <div className="rounded-xl border border-[var(--color-ai)]/35 bg-[var(--color-secondary-bg)] p-5 flex items-start justify-between gap-4">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A78BFA]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-ai)]">
                 <Sparkles className="w-4 h-4" /> AI Application Assistant (Demo)
               </div>
-              <h3 className="text-base font-bold text-[#F5F5F5]">Simplify requirements &amp; draft resumes</h3>
-              <p className="text-xs text-[#C4CDE7] leading-relaxed">
+              <h3 className="text-base font-bold text-[var(--color-text-primary)]">Simplify requirements &amp; draft resumes</h3>
+              <p className="text-xs text-[var(--color-secondary-text)] leading-relaxed">
                 Ask for plain-English explanations, resume checklists, or cover letter drafts tailored to any opportunity.
               </p>
               <Link
                 to="/assistant"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#A78BFA] hover:underline pt-1"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-ai)] hover:underline pt-1"
               >
                 Launch AI Assistant <ArrowRight className="w-3.5 h-3.5" />
               </Link>

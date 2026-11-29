@@ -19,21 +19,21 @@ export function ToastContainer() {
         return (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-start gap-3 rounded-lg border border-[#343434] bg-[#242424] px-4 py-3 shadow-2xl text-sm text-[#F5F5F5] transition-all"
+            className="pointer-events-auto flex items-start gap-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-4 py-3 shadow-2xl text-sm text-[var(--color-text-primary)] transition-all"
           >
             {isError ? (
-              <AlertCircle className="w-4 h-4 text-[#F87171] shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-[var(--color-error)] shrink-0 mt-0.5" />
             ) : isInfo ? (
-              <Info className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
+              <Info className="w-4 h-4 text-[var(--color-accent)] shrink-0 mt-0.5" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0 mt-0.5" />
             )}
             <span className="flex-1 leading-snug">{toast.message}</span>
             <button
               type="button"
               onClick={() => dismissToast(toast.id)}
               aria-label="Dismiss notification"
-              className="text-[#A3A3A3] hover:text-[#F5F5F5] p-0.5 rounded"
+              className="text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] p-0.5 rounded"
             >
               <X className="w-4 h-4" />
             </button>
