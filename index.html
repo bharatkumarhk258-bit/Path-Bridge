@@ -8,6 +8,27 @@
       name="description"
       content="PathBridge helps students discover scholarships, internships, and programs, understand eligibility, and build actionable preparation roadmaps."
     />
+
+    <!--
+      ANTI-FLASH THEME SCRIPT
+      Runs synchronously before any paint so the user never sees a flicker.
+      Sets data-theme on <html> from localStorage or OS preference.
+    -->
+    <script>
+      (function () {
+        var key = 'pathbridge_theme';
+        var saved = '';
+        try { saved = localStorage.getItem(key) || ''; } catch (e) {}
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'dark'); /* default to dark */
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,9 +36,8 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F8FAFC] text-[#172B4D] antialiased selection:bg-[#2563EB]/15 selection:text-[#173B73]">
+  <body class="antialiased selection:bg-blue-200/40 selection:text-blue-900">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
-

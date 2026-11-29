@@ -17,12 +17,10 @@ export function Logo({ size = 'md', dark = true }) {
         </svg>
       </span>
       <span
-        className={`${textSize} font-bold tracking-tight ${
-          dark ? 'text-[#F5F5F5]' : 'text-[#F5F5F5]'
-        }`}
-        style={{ fontFamily: 'Manrope, Inter, sans-serif' }}
+        className={`${textSize} font-bold tracking-tight`}
+        style={{ fontFamily: 'Manrope, Inter, sans-serif', color: 'var(--color-text-primary)' }}
       >
-        Path<span className="text-[#3B82F6]">Bridge</span>
+        Path<span style={{ color: 'var(--color-accent)' }}>Bridge</span>
       </span>
     </span>
   );

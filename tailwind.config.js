@@ -3,6 +3,7 @@
  * Custom theme based on Smoky Black + Space Cadet palette.
  */
 module.exports = {
+  darkMode: 'class',
   content: [
     "./src/**/*.{js,jsx,ts,tsx}",
     "./index.html",
